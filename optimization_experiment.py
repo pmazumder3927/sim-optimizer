@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-MASSIVE Optimization Experiment
-===============================
-Exhaustive parameter search with thousands of configurations.
-Designed to run for 1-2+ hours with 14 workers.
+Optimization Experiment
+=======================
+Large parameter sweep across thousands of robot configurations.
+
+This is the canonical experiment runner for this repo and replaces earlier one-off experiment scripts.
 
 Parameter Domains Tested:
 - Capacity: 10-150 (every value)
@@ -19,10 +20,12 @@ Parameter Domains Tested:
 - Turret Options: all 4 combinations
 """
 
+import argparse
 import asyncio
 import json
 import itertools
 from datetime import datetime
+from pathlib import Path
 from frc_sim import run_batch, make_robot
 
 # Consistent red robot
@@ -91,7 +94,7 @@ def create_config(name, category, capacity, shooting_rate, turret, **extra_param
 
 
 def create_all_configs():
-    """Create the massive configuration set."""
+    """Create the full configuration set."""
     configs = []
 
     print("=" * 70)
@@ -294,19 +297,24 @@ def create_all_configs():
     return configs
 
 
-async def run_experiment():
-    """Run the massive experiment."""
+def _default_output_path() -> Path:
+    stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    return Path("reports") / f"optimization_experiment_{stamp}" / "data" / "optimization_results.json"
+
+
+async def run_experiment(*, output_path: Path, workers: int, headless: bool, progress: bool) -> list[dict]:
+    """Run the optimization experiment and write results to disk."""
     start_time = datetime.now()
 
     configs = create_all_configs()
 
     # Estimate time
     estimated_time_per_config = 2.5  # seconds
-    estimated_total = len(configs) * estimated_time_per_config / 14  # with 14 workers
+    estimated_total = len(configs) * estimated_time_per_config / max(1, workers)
 
     print(f"\nEstimated runtime: {estimated_total/60:.0f} minutes ({estimated_total/3600:.1f} hours)")
     print(f"Started: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Workers: 14")
+    print(f"Workers: {workers}")
     print(f"\n{'='*70}\n")
 
     # Extract sim configs
@@ -314,7 +322,7 @@ async def run_experiment():
 
     # Run experiment
     print("Running simulations...")
-    results = await run_batch(sim_configs, headless=True, progress=True, workers=14)
+    results = await run_batch(sim_configs, headless=headless, progress=progress, workers=workers)
 
     # Combine results
     all_results = []
@@ -328,8 +336,9 @@ async def run_experiment():
         })
 
     # Save results
-    output_file = "massive_results.json"
-    with open(output_file, "w") as f:
+    output_path = output_path.resolve()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w") as f:
         json.dump(all_results, f, indent=2)
 
     end_time = datetime.now()
@@ -340,7 +349,7 @@ async def run_experiment():
     print(f"{'='*70}")
     print(f"Duration: {duration:.0f} seconds ({duration/60:.1f} minutes)")
     print(f"Configs/second: {len(configs)/duration:.2f}")
-    print(f"Results saved to: {output_file}")
+    print(f"Results saved to: {output_path}")
 
     # Print summary statistics
     print(f"\n{'='*70}")
@@ -394,4 +403,18 @@ async def run_experiment():
 
 
 if __name__ == "__main__":
-    asyncio.run(run_experiment())
+    parser = argparse.ArgumentParser(description="Run large-scale robot configuration optimization.")
+    parser.add_argument("--output", type=Path, default=_default_output_path(), help="Path to write results JSON.")
+    parser.add_argument("--workers", type=int, default=14, help="Parallel workers (browser sessions).")
+    parser.add_argument("--headless", action=argparse.BooleanOptionalAction, default=True, help="Run browser headless.")
+    parser.add_argument("--progress", action=argparse.BooleanOptionalAction, default=True, help="Print progress output.")
+
+    args = parser.parse_args()
+    asyncio.run(
+        run_experiment(
+            output_path=args.output,
+            workers=args.workers,
+            headless=args.headless,
+            progress=args.progress,
+        )
+    )

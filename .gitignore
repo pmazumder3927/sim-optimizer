@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local Codex/Claude settings
+.claude/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+
+# Generated experiment outputs when run from repo root
+/massive_results.json
+/optimization_results.json
+/massive_experiment.log
+/optimization_experiment.log
+/optimization_report.txt
+/graph*.png
+/tradeoff_analysis.png
+

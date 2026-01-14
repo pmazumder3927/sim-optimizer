@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 """
-Create detailed visualizations and report from massive experiment results.
+Create detailed visualizations and report from optimization experiment results.
 """
 
 import json
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
 from collections import defaultdict
 from datetime import datetime
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.gridspec as gridspec
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+DATA_PATH = ROOT_DIR / "data" / "optimization_results.json"
+FIGURES_DIR = ROOT_DIR / "figures"
+ANALYSIS_DIR = ROOT_DIR / "analysis"
+
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Load results
 print("Loading results...")
-with open("massive_results.json") as f:
+with DATA_PATH.open() as f:
     data = json.load(f)
 
 print(f"Loaded {len(data)} configurations")
@@ -80,7 +92,7 @@ for idx, (ttype, tlabel) in enumerate(zip(turret_types, turret_labels)):
     plt.colorbar(im, ax=ax, label="Fuel Scored")
 
 plt.tight_layout()
-plt.savefig("graph1_heatmaps.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph1_heatmaps.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph1_heatmaps.png")
 
 # =============================================================================
@@ -138,7 +150,7 @@ for idx, (cat, param, title, xlabel) in enumerate(param_configs):
 axes[2, 2].axis('off')
 
 plt.tight_layout()
-plt.savefig("graph2_sensitivity.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph2_sensitivity.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph2_sensitivity.png")
 
 # =============================================================================
@@ -235,7 +247,7 @@ ax.legend()
 ax.grid(True, alpha=0.3, axis='y')
 
 plt.tight_layout()
-plt.savefig("graph3_turret.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph3_turret.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph3_turret.png")
 
 # =============================================================================
@@ -336,7 +348,7 @@ for i in range(len(table_data)):
 ax.set_title("Top 20 Configurations - Detailed", fontsize=12, fontweight='bold', pad=20)
 
 plt.tight_layout()
-plt.savefig("graph4_top_configs.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph4_top_configs.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph4_top_configs.png")
 
 # =============================================================================
@@ -389,7 +401,7 @@ ax.legend()
 ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("graph5_rate_analysis.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph5_rate_analysis.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph5_rate_analysis.png")
 
 # =============================================================================
@@ -479,7 +491,7 @@ ax.set_title("ROI: Fuel Gain per Shooting Rate Increase")
 ax.grid(True, alpha=0.3, axis='y')
 
 plt.tight_layout()
-plt.savefig("graph6_efficiency.png", dpi=150, bbox_inches='tight')
+plt.savefig(FIGURES_DIR / "graph6_efficiency.png", dpi=150, bbox_inches='tight')
 print("  Saved: graph6_efficiency.png")
 
 # =============================================================================
@@ -579,12 +591,12 @@ report.append(f"""
 
 # Write report
 report_text = "\n".join(report)
-with open("optimization_report.txt", "w") as f:
+with (ANALYSIS_DIR / "optimization_report.txt").open("w") as f:
     f.write(report_text)
 
 print(report_text)
 print("\n" + "=" * 80)
-print("Report saved to: optimization_report.txt")
+print(f"Report saved to: {ANALYSIS_DIR / 'optimization_report.txt'}")
 print("=" * 80)
 
 print("\nAll graphs created:")

@@ -1,0 +1,319 @@
+================================================================================
+COMPREHENSIVE ROBOT CONFIGURATION OPTIMIZATION REPORT
+Generated: 2026-01-14 04:11:57
+================================================================================
+
+Total configurations tested: 10154
+Baseline configuration: capacity=95, rate=10, no turret
+Baseline fuel: 97
+
+Fuel Statistics:
+  Range: 7 - 530
+  Mean: 149.8
+  Median: 147.0
+  Std Dev: 50.7
+
+================================================================================
+TOP 30 CONFIGURATIONS
+================================================================================
+
+ 1. Fuel: 530 (+433)
+    Capacity: 70, Shooting Rate: 20
+    Turret: full
+    Other params: intake=25, acc=0.92
+    Category: intake_sweep
+
+ 2. Fuel: 430 (+333)
+    Capacity: 55, Shooting Rate: 30
+    Turret: move_only
+    Other params: intake=12, acc=0.98
+    Category: multi_opt
+
+ 3. Fuel: 413 (+316)
+    Capacity: 116, Shooting Rate: 30
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: capacity_deep
+
+ 4. Fuel: 406 (+309)
+    Capacity: 60, Shooting Rate: 25
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: acceleration_sweep
+
+ 5. Fuel: 404 (+307)
+    Capacity: 115, Shooting Rate: 30
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: capacity_deep
+
+ 6. Fuel: 404 (+307)
+    Capacity: 50, Shooting Rate: 25
+    Turret: none
+    Other params: intake=25, acc=0.92
+    Category: intake_sweep
+
+ 7. Fuel: 403 (+306)
+    Capacity: 55, Shooting Rate: 30
+    Turret: move_only
+    Other params: intake=12, acc=0.92
+    Category: multi_opt
+
+ 8. Fuel: 393 (+296)
+    Capacity: 70, Shooting Rate: 30
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: speed_sweep
+
+ 9. Fuel: 390 (+293)
+    Capacity: 60, Shooting Rate: 30
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: align_time_sweep
+
+10. Fuel: 382 (+285)
+    Capacity: 20, Shooting Rate: 15
+    Turret: full
+    Other params: intake=23, acc=0.92
+    Category: intake_sweep
+
+11. Fuel: 382 (+285)
+    Capacity: 20, Shooting Rate: 15
+    Turret: full
+    Other params: intake=25, acc=0.92
+    Category: intake_sweep
+
+12. Fuel: 380 (+283)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=1.00
+    Category: accuracy_sweep
+
+13. Fuel: 374 (+277)
+    Capacity: 50, Shooting Rate: 30
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: acceleration_sweep
+
+14. Fuel: 374 (+277)
+    Capacity: 50, Shooting Rate: 30
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: acceleration_sweep
+
+15. Fuel: 373 (+276)
+    Capacity: 55, Shooting Rate: 30
+    Turret: move_only
+    Other params: intake=12, acc=0.85
+    Category: multi_opt
+
+16. Fuel: 373 (+276)
+    Capacity: 55, Shooting Rate: 30
+    Turret: full
+    Other params: intake=12, acc=0.98
+    Category: multi_opt
+
+17. Fuel: 368 (+271)
+    Capacity: 40, Shooting Rate: 15
+    Turret: full
+    Other params: intake=12, acc=0.98
+    Category: multi_opt
+
+18. Fuel: 367 (+270)
+    Capacity: 110, Shooting Rate: 28
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: core_grid
+
+19. Fuel: 363 (+266)
+    Capacity: 70, Shooting Rate: 25
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: acceleration_sweep
+
+20. Fuel: 362 (+265)
+    Capacity: 70, Shooting Rate: 26
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: core_grid
+
+21. Fuel: 361 (+264)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.95
+    Category: accuracy_sweep
+
+22. Fuel: 357 (+260)
+    Capacity: 85, Shooting Rate: 30
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: multi_opt2
+
+23. Fuel: 356 (+259)
+    Capacity: 85, Shooting Rate: 30
+    Turret: none
+    Other params: intake=8, acc=0.92
+    Category: multi_opt2
+
+24. Fuel: 352 (+255)
+    Capacity: 80, Shooting Rate: 30
+    Turret: full
+    Other params: intake=25, acc=0.92
+    Category: intake_sweep
+
+25. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: core_grid
+
+26. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: capacity_deep
+
+27. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: align_time_sweep
+
+28. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: dump_time_sweep
+
+29. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: dump_time_sweep
+
+30. Fuel: 350 (+253)
+    Capacity: 60, Shooting Rate: 20
+    Turret: full
+    Other params: intake=8, acc=0.92
+    Category: dump_time_sweep
+
+================================================================================
+CATEGORY ANALYSIS
+================================================================================
+
+acceleration_sweep:
+  Configurations: 880
+  Fuel range: 70 - 406
+  Mean fuel: 147.3
+  Best: 406 fuel (cap=60, rate=25, full)
+
+accuracy_sweep:
+  Configurations: 880
+  Fuel range: 50 - 380
+  Mean fuel: 124.7
+  Best: 380 fuel (cap=60, rate=20, full)
+
+align_time_sweep:
+  Configurations: 880
+  Fuel range: 45 - 390
+  Mean fuel: 136.1
+  Best: 390 fuel (cap=60, rate=30, full)
+
+capacity_deep:
+  Configurations: 846
+  Fuel range: 47 - 413
+  Mean fuel: 158.3
+  Best: 413 fuel (cap=116, rate=30, none)
+
+core_grid:
+  Configurations: 2204
+  Fuel range: 7 - 367
+  Mean fuel: 138.4
+  Best: 367 fuel (cap=110, rate=28, none)
+
+defense_sweep:
+  Configurations: 480
+  Fuel range: 82 - 350
+  Mean fuel: 152.0
+  Best: 350 fuel (cap=60, rate=20, full)
+
+dump_time_sweep:
+  Configurations: 720
+  Fuel range: 81 - 350
+  Mean fuel: 153.4
+  Best: 350 fuel (cap=60, rate=20, full)
+
+intake_sweep:
+  Configurations: 1040
+  Fuel range: 29 - 530
+  Mean fuel: 168.0
+  Best: 530 fuel (cap=70, rate=20, full)
+
+multi_opt:
+  Configurations: 576
+  Fuel range: 95 - 430
+  Mean fuel: 195.3
+  Best: 430 fuel (cap=55, rate=30, move_only)
+
+multi_opt2:
+  Configurations: 288
+  Fuel range: 111 - 357
+  Mean fuel: 173.0
+  Best: 357 fuel (cap=85, rate=30, none)
+
+speed_sweep:
+  Configurations: 880
+  Fuel range: 58 - 393
+  Mean fuel: 146.1
+  Best: 393 fuel (cap=70, rate=30, full)
+
+variance_sweep:
+  Configurations: 480
+  Fuel range: 82 - 350
+  Mean fuel: 153.6
+  Best: 350 fuel (cap=60, rate=20, full)
+
+================================================================================
+TURRET TYPE ANALYSIS
+================================================================================
+
+none:
+  Mean fuel: 130.9
+  Best: 367 at cap=110, rate=28
+
+move_only:
+  Mean fuel: 139.8
+  Best: 305 at cap=45, rate=27
+
+intake_only:
+  Mean fuel: 132.9
+  Best: 349 at cap=70, rate=25
+
+full:
+  Mean fuel: 150.0
+  Best: 350 at cap=60, rate=20
+
+================================================================================
+KEY FINDINGS & RECOMMENDATIONS
+================================================================================
+
+1. OPTIMAL CONFIGURATION:
+   530 fuel (+433 over baseline)
+   Capacity: 70, Rate: 20, Turret: full
+
+2. BEST WITHOUT TURRET:
+   413 fuel (+316 over baseline)
+   Capacity: 116, Rate: 30
+
+3. BEST WITH FULL TURRET:
+   530 fuel (+433 over baseline)
+   Capacity: 70, Rate: 20
+
+4. TURRET BENEFIT:
+   Average fuel increase with full turret: 19.1
+
+5. SHOOTING RATE IMPACT:
+   Each +1 shooting rate provides approximately 2.9 extra fuel on average
+
+6. CAPACITY SWEET SPOT:
+   Most top configs have capacity between 20 and 116

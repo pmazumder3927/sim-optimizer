@@ -11,11 +11,19 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
+## Repo Layout
+
+- `frc_sim.py`: Playwright automation + batch runner
+- `run_sim.py`: CLI for single config / batch runs
+- `optimization_experiment.py`: canonical large-scale sweep
+- `reports/`: saved reports, figures, and datasets
+- `examples/`: sample configs in `examples/configs/`
+
 ## Usage
 
 ### Single Config
 ```bash
-python run_sim.py -c config.json
+python run_sim.py -c examples/configs/example_config.json
 ```
 
 ### Batch Mode (JSON array)
@@ -26,6 +34,12 @@ python run_sim.py -c configs.json --batch -o results.json
 ### Parameter Sweep
 ```bash
 python run_sim.py --sweep accuracy 0.5 1.0 0.05
+```
+
+### Optimization Experiment (Large Sweep)
+```bash
+python optimization_experiment.py
+# Writes: reports/optimization_experiment_<timestamp>/data/optimization_results.json
 ```
 
 ### Python API
