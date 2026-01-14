@@ -7,12 +7,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 102.0,
-    "min_fuel": 102,
-    "max_fuel": 102,
+    "avg_fuel": 97.0,
+    "min_fuel": 97,
+    "max_fuel": 97,
     "avg_cycles": 0.0,
-    "avg_points": 102.0,
-    "runs": 5
+    "avg_points": 97.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-0",
@@ -22,12 +22,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 112.0,
-    "min_fuel": 112,
-    "max_fuel": 112,
+    "avg_fuel": 126.0,
+    "min_fuel": 126,
+    "max_fuel": 126,
     "avg_cycles": 0.0,
-    "avg_points": 112.0,
-    "runs": 5
+    "avg_points": 126.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-10",
@@ -37,12 +37,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 137.0,
-    "min_fuel": 137,
-    "max_fuel": 137,
+    "avg_fuel": 130.0,
+    "min_fuel": 130,
+    "max_fuel": 130,
     "avg_cycles": 0.0,
-    "avg_points": 137.0,
-    "runs": 5
+    "avg_points": 130.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-20",
@@ -52,12 +52,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 126.0,
-    "min_fuel": 126,
-    "max_fuel": 126,
+    "avg_fuel": 127.0,
+    "min_fuel": 127,
+    "max_fuel": 127,
     "avg_cycles": 0.0,
-    "avg_points": 126.0,
-    "runs": 5
+    "avg_points": 127.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-30",
@@ -67,12 +67,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 129.0,
-    "min_fuel": 129,
-    "max_fuel": 129,
+    "avg_fuel": 120.0,
+    "min_fuel": 120,
+    "max_fuel": 120,
     "avg_cycles": 0.0,
-    "avg_points": 129.0,
-    "runs": 5
+    "avg_points": 120.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-40",
@@ -82,12 +82,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 129.0,
-    "min_fuel": 129,
-    "max_fuel": 129,
+    "avg_fuel": 122.0,
+    "min_fuel": 122,
+    "max_fuel": 122,
     "avg_cycles": 0.0,
-    "avg_points": 129.0,
-    "runs": 5
+    "avg_points": 122.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-50",
@@ -97,12 +97,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 157.0,
-    "min_fuel": 157,
-    "max_fuel": 157,
+    "avg_fuel": 140.0,
+    "min_fuel": 140,
+    "max_fuel": 140,
     "avg_cycles": 0.0,
-    "avg_points": 157.0,
-    "runs": 5
+    "avg_points": 140.0,
+    "runs": 1
   },
   {
     "name": "turret_only_-60",
@@ -112,12 +112,12 @@
     "turret": true,
     "double_shooter": false,
     "triple_shooter": false,
-    "avg_fuel": 124.0,
-    "min_fuel": 124,
-    "max_fuel": 124,
+    "avg_fuel": 146.0,
+    "min_fuel": 146,
+    "max_fuel": 146,
     "avg_cycles": 0.0,
-    "avg_points": 124.0,
-    "runs": 5
+    "avg_points": 146.0,
+    "runs": 1
   },
   {
     "name": "double_shooter_-0",
@@ -132,7 +132,7 @@
     "max_fuel": 180,
     "avg_cycles": 0.0,
     "avg_points": 180.0,
-    "runs": 5
+    "runs": 1
   },
   {
     "name": "double_shooter_-10",
@@ -142,12 +142,12 @@
     "turret": false,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 147.0,
-    "min_fuel": 147,
-    "max_fuel": 147,
+    "avg_fuel": 180.0,
+    "min_fuel": 180,
+    "max_fuel": 180,
     "avg_cycles": 0.0,
-    "avg_points": 147.0,
-    "runs": 5
+    "avg_points": 180.0,
+    "runs": 1
   },
   {
     "name": "double_shooter_-20",
@@ -157,12 +157,12 @@
     "turret": false,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 149.0,
-    "min_fuel": 149,
-    "max_fuel": 149,
+    "avg_fuel": 156.0,
+    "min_fuel": 156,
+    "max_fuel": 156,
     "avg_cycles": 0.0,
-    "avg_points": 149.0,
-    "runs": 5
+    "avg_points": 156.0,
+    "runs": 1
   },
   {
     "name": "double_shooter_-30",
@@ -172,12 +172,12 @@
     "turret": false,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 137.0,
-    "min_fuel": 137,
-    "max_fuel": 137,
+    "avg_fuel": 142.0,
+    "min_fuel": 142,
+    "max_fuel": 142,
     "avg_cycles": 0.0,
-    "avg_points": 137.0,
-    "runs": 5
+    "avg_points": 142.0,
+    "runs": 1
   },
   {
     "name": "double_shooter_-40",
@@ -192,7 +192,7 @@
     "max_fuel": 184,
     "avg_cycles": 0.0,
     "avg_points": 184.0,
-    "runs": 5
+    "runs": 1
   },
   {
     "name": "double_shooter_-50",
@@ -202,12 +202,12 @@
     "turret": false,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 127.0,
-    "min_fuel": 127,
-    "max_fuel": 127,
+    "avg_fuel": 158.0,
+    "min_fuel": 158,
+    "max_fuel": 158,
     "avg_cycles": 0.0,
-    "avg_points": 127.0,
-    "runs": 5
+    "avg_points": 158.0,
+    "runs": 1
   },
   {
     "name": "double_shooter_-60",
@@ -217,12 +217,12 @@
     "turret": false,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 125.0,
-    "min_fuel": 125,
-    "max_fuel": 125,
+    "avg_fuel": 142.0,
+    "min_fuel": 142,
+    "max_fuel": 142,
     "avg_cycles": 0.0,
-    "avg_points": 125.0,
-    "runs": 5
+    "avg_points": 142.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-0",
@@ -232,12 +232,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 173.0,
-    "min_fuel": 173,
-    "max_fuel": 173,
+    "avg_fuel": 174.0,
+    "min_fuel": 174,
+    "max_fuel": 174,
     "avg_cycles": 0.0,
-    "avg_points": 173.0,
-    "runs": 5
+    "avg_points": 174.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-10",
@@ -247,12 +247,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 178.0,
-    "min_fuel": 178,
-    "max_fuel": 178,
+    "avg_fuel": 171.0,
+    "min_fuel": 171,
+    "max_fuel": 171,
     "avg_cycles": 0.0,
-    "avg_points": 178.0,
-    "runs": 5
+    "avg_points": 171.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-20",
@@ -262,12 +262,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 133.0,
-    "min_fuel": 133,
-    "max_fuel": 133,
+    "avg_fuel": 271.0,
+    "min_fuel": 271,
+    "max_fuel": 271,
     "avg_cycles": 0.0,
-    "avg_points": 133.0,
-    "runs": 5
+    "avg_points": 271.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-30",
@@ -277,12 +277,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 177.0,
-    "min_fuel": 177,
-    "max_fuel": 177,
+    "avg_fuel": 209.0,
+    "min_fuel": 209,
+    "max_fuel": 209,
     "avg_cycles": 0.0,
-    "avg_points": 177.0,
-    "runs": 5
+    "avg_points": 209.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-40",
@@ -292,12 +292,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 181.0,
-    "min_fuel": 181,
-    "max_fuel": 181,
+    "avg_fuel": 178.0,
+    "min_fuel": 178,
+    "max_fuel": 178,
     "avg_cycles": 0.0,
-    "avg_points": 181.0,
-    "runs": 5
+    "avg_points": 178.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-50",
@@ -307,12 +307,12 @@
     "turret": false,
     "double_shooter": false,
     "triple_shooter": true,
-    "avg_fuel": 181.0,
-    "min_fuel": 181,
-    "max_fuel": 181,
+    "avg_fuel": 142.0,
+    "min_fuel": 142,
+    "max_fuel": 142,
     "avg_cycles": 0.0,
-    "avg_points": 181.0,
-    "runs": 5
+    "avg_points": 142.0,
+    "runs": 1
   },
   {
     "name": "triple_shooter_-60",
@@ -327,7 +327,7 @@
     "max_fuel": 143,
     "avg_cycles": 0.0,
     "avg_points": 143.0,
-    "runs": 5
+    "runs": 1
   },
   {
     "name": "turret_double_-0",
@@ -337,12 +337,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 162.0,
-    "min_fuel": 162,
-    "max_fuel": 162,
+    "avg_fuel": 171.0,
+    "min_fuel": 171,
+    "max_fuel": 171,
     "avg_cycles": 0.0,
-    "avg_points": 162.0,
-    "runs": 5
+    "avg_points": 171.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-10",
@@ -352,12 +352,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 152.0,
-    "min_fuel": 152,
-    "max_fuel": 152,
+    "avg_fuel": 178.0,
+    "min_fuel": 178,
+    "max_fuel": 178,
     "avg_cycles": 0.0,
-    "avg_points": 152.0,
-    "runs": 5
+    "avg_points": 178.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-20",
@@ -367,12 +367,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 183.0,
-    "min_fuel": 183,
-    "max_fuel": 183,
+    "avg_fuel": 171.0,
+    "min_fuel": 171,
+    "max_fuel": 171,
     "avg_cycles": 0.0,
-    "avg_points": 183.0,
-    "runs": 5
+    "avg_points": 171.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-30",
@@ -382,12 +382,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 161.0,
-    "min_fuel": 161,
-    "max_fuel": 161,
+    "avg_fuel": 166.0,
+    "min_fuel": 166,
+    "max_fuel": 166,
     "avg_cycles": 0.0,
-    "avg_points": 161.0,
-    "runs": 5
+    "avg_points": 166.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-40",
@@ -397,12 +397,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 178.0,
-    "min_fuel": 178,
-    "max_fuel": 178,
+    "avg_fuel": 169.0,
+    "min_fuel": 169,
+    "max_fuel": 169,
     "avg_cycles": 0.0,
-    "avg_points": 178.0,
-    "runs": 5
+    "avg_points": 169.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-50",
@@ -412,12 +412,12 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 158.0,
-    "min_fuel": 158,
-    "max_fuel": 158,
+    "avg_fuel": 157.0,
+    "min_fuel": 157,
+    "max_fuel": 157,
     "avg_cycles": 0.0,
-    "avg_points": 158.0,
-    "runs": 5
+    "avg_points": 157.0,
+    "runs": 1
   },
   {
     "name": "turret_double_-60",
@@ -427,11 +427,11 @@
     "turret": true,
     "double_shooter": true,
     "triple_shooter": false,
-    "avg_fuel": 159.0,
-    "min_fuel": 159,
-    "max_fuel": 159,
+    "avg_fuel": 166.0,
+    "min_fuel": 166,
+    "max_fuel": 166,
     "avg_cycles": 0.0,
-    "avg_points": 159.0,
-    "runs": 5
+    "avg_points": 166.0,
+    "runs": 1
   }
 ]

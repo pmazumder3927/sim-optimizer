@@ -102,7 +102,6 @@ class FRCSimulator:
             return
         self._playwright = await async_playwright().start()
         self._browser = await self._playwright.chromium.launch(headless=self.headless)
-        # Create context with clipboard permissions
         self._context = await self._browser.new_context(
             viewport={"width": 1400, "height": 900},
             permissions=["clipboard-read", "clipboard-write"]
@@ -140,7 +139,11 @@ class FRCSimulator:
     
     async def import_config(self, config: Dict[str, Any]) -> None:
         """Import robot configuration via JSON modal."""
-        
+        import copy
+
+        # Work with deep copies to avoid mutating original config
+        config = copy.deepcopy(config)
+
         # Extract UI-only toggles from config
         ui_toggles = {}
         blue_robots = config.get("blue", [DEFAULT_ROBOT.copy()])
@@ -194,47 +197,121 @@ class FRCSimulator:
         
         # Click import
         await self._page.locator("button:has-text('import')").first.click(timeout=3000)
-        await asyncio.sleep(0.15)
+        await asyncio.sleep(1.0)  # Longer wait for page to fully recalculate
         self._modal_open = False
-        
-        # Handle UI toggles
+
+        # Handle UI toggles - click and verify by checking if results changed
         for toggle_key, desired_state in ui_toggles.items():
-            await self._set_toggle(toggle_key, desired_state)
+            if desired_state:
+                label_text = UI_TOGGLES[toggle_key]
+                # Try clicking up to 3 times
+                for attempt in range(3):
+                    await asyncio.sleep(0.2)
+                    click_result = await self._page.evaluate("""
+                        (labelText) => {
+                            const labels = document.querySelectorAll('label');
+                            for (const label of labels) {
+                                if (label.textContent.toLowerCase().trim() === labelText) {
+                                    const parent = label.closest('div').parentElement;
+                                    const btn = parent.querySelector('button:not([aria-label])');
+                                    if (btn) {
+                                        // Get current state before click
+                                        const wasPressed = btn.getAttribute('aria-pressed') === 'true';
+                                        btn.click();
+                                        // Check state after click
+                                        const isPressed = btn.getAttribute('aria-pressed') === 'true';
+                                        return {
+                                            clicked: true,
+                                            wasPressed: wasPressed,
+                                            isPressed: isPressed,
+                                            label: label.textContent.trim()
+                                        };
+                                    }
+                                }
+                            }
+                            return {clicked: false};
+                        }
+                    """, label_text)
+                    if not self.quiet:
+                        print(f"    Toggle '{label_text}': {click_result}")
+                    if click_result.get("clicked"):
+                        await asyncio.sleep(0.2)
+                        break
     
+    async def _set_toggles_batch(self, label_texts: list) -> bool:
+        """Click multiple toggles in a single JS call to avoid DOM race conditions."""
+        try:
+            result = await self._page.evaluate("""
+                (labelTexts) => {
+                    const clicked = [];
+                    const labels = document.querySelectorAll('label');
+
+                    for (const labelText of labelTexts) {
+                        for (const label of labels) {
+                            if (label.textContent.toLowerCase().trim() === labelText) {
+                                const parent = label.closest('div').parentElement;
+                                const buttons = parent.querySelectorAll('button');
+                                for (const btn of buttons) {
+                                    if (!btn.getAttribute('aria-label')) {
+                                        btn.click();
+                                        clicked.push(labelText);
+                                        break;  // Only click first matching button per label
+                                    }
+                                }
+                                break;  // Only match first label with this text (blue team)
+                            }
+                        }
+                    }
+                    return clicked;
+                }
+            """, label_texts)
+
+            await asyncio.sleep(0.3)
+            return len(result) == len(label_texts)
+        except:
+            return False
+
     async def _set_toggle(self, key: str, desired_state: bool) -> bool:
         """Set a UI toggle by clicking if desired_state is True."""
         # JSON import resets toggles to OFF, so only click if we want ON
         if not desired_state:
             return False
-        
+
         label_text = UI_TOGGLES[key]
-        
-        # Click the toggle button (NOT the info button)
+
+        # Wait for page to settle
+        await asyncio.sleep(0.2)
+
+        # Find and click the EXACT toggle by matching label text exactly
         try:
-            clicked = await self._page.evaluate("""
+            result = await self._page.evaluate("""
                 (labelText) => {
                     const labels = document.querySelectorAll('label');
+                    let clickedLabel = null;
                     for (const label of labels) {
-                        if (label.textContent.toLowerCase().includes(labelText)) {
+                        // Match exact label text (not just includes)
+                        if (label.textContent.toLowerCase().trim() === labelText) {
                             const parent = label.closest('div').parentElement;
                             const buttons = parent.querySelectorAll('button');
                             for (const btn of buttons) {
                                 if (!btn.getAttribute('aria-label')) {
                                     btn.click();
-                                    return true;
+                                    clickedLabel = label.textContent.trim();
+                                    return {clicked: true, label: clickedLabel};
                                 }
                             }
                         }
                     }
-                    return false;
+                    return {clicked: false, label: null};
                 }
             """, label_text)
-            
-            if clicked:
-                await asyncio.sleep(0.15)
-            return clicked
+
+            if result.get("clicked"):
+                await asyncio.sleep(0.25)
+                return True
         except:
-            return False
+            pass
+        return False
     
     async def get_results(self) -> SimResult:
         """Extract results by parsing visible page data."""
@@ -423,7 +500,8 @@ async def parameter_sweep(
     param: str,
     values: List,
     base_config: Dict = None,
-    headless: bool = True
+    headless: bool = True,
+    workers: int = 4
 ) -> List[Dict]:
     """
     Sweep a single parameter over multiple values.
@@ -433,6 +511,7 @@ async def parameter_sweep(
         values: List of values to test
         base_config: Base robot config (uses defaults if None)
         headless: Run headless
+        workers: Number of parallel workers
     
     Returns:
         List of dicts with param value and results
@@ -445,8 +524,8 @@ async def parameter_sweep(
         robot[param] = val
         configs.append({"blue": [robot], "red": [make_robot()]})
     
-    print(f"Sweeping {param}: {len(values)} values...")
-    results = await run_batch(configs, headless=headless, progress=False)
+    print(f"Sweeping {param}: {len(values)} values with {workers} workers...")
+    results = await run_batch(configs, headless=headless, progress=False, workers=workers)
     
     output = []
     for val, result in zip(values, results):

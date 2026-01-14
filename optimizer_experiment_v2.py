@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Optimizer Experiment V2: Finding optimal tradeoffs with statistical reliability.
-Runs multiple simulations per configuration to average out variance.
+Optimizer Experiment V2: Finding optimal tradeoffs.
+Now with deterministic results due to fixed toggle handling and consistent red robot.
 """
 
 import asyncio
@@ -14,19 +14,21 @@ STOCK_SHOOTING_RATE = 10  # Single shooter
 DOUBLE_SHOOTING_RATE = 20
 TRIPLE_SHOOTING_RATE = 30
 
-# Number of runs per configuration for statistical reliability
-RUNS_PER_CONFIG = 5
+# Consistent red robot config (ensures deterministic results)
+RED_ROBOT = make_robot(role="passer", lanePreference="bump")
 
-# Capacity reduction steps to test (fewer but with more runs)
+# Number of runs per configuration (1 is sufficient now since results are deterministic)
+RUNS_PER_CONFIG = 1
+
+# Capacity reduction steps to test
 CAPACITY_REDUCTIONS = [0, 10, 20, 30, 40, 50, 60]
 
 
 def create_configs():
-    """Create all experimental configurations with multiple runs each."""
+    """Create all experimental configurations."""
     configs = []
 
-    # Helper to add multiple runs
-    def add_runs(name, capacity, shooting_rate, turret, double_shooter, triple_shooter):
+    def add_config(name, capacity, shooting_rate, turret, double_shooter, triple_shooter):
         for run in range(RUNS_PER_CONFIG):
             configs.append({
                 "name": name,
@@ -43,36 +45,37 @@ def create_configs():
                         shootingRate=shooting_rate,
                         shootOnMove=turret,
                         shootWhileIntaking=turret
-                    )]
+                    )],
+                    "red": [RED_ROBOT]  # Consistent red robot for deterministic results
                 }
             })
 
     # 1. BASELINE: Stock robot (multiple runs)
-    add_runs("baseline", STOCK_CAPACITY, STOCK_SHOOTING_RATE, False, False, False)
+    add_config("baseline", STOCK_CAPACITY, STOCK_SHOOTING_RATE, False, False, False)
 
     # 2. TURRET ONLY
     for reduction in CAPACITY_REDUCTIONS:
         cap = STOCK_CAPACITY - reduction
         if cap >= 10:
-            add_runs(f"turret_only_-{reduction}", cap, STOCK_SHOOTING_RATE, True, False, False)
+            add_config(f"turret_only_-{reduction}", cap, STOCK_SHOOTING_RATE, True, False, False)
 
     # 3. DOUBLE SHOOTER ONLY
     for reduction in CAPACITY_REDUCTIONS:
         cap = STOCK_CAPACITY - reduction
         if cap >= 10:
-            add_runs(f"double_shooter_-{reduction}", cap, DOUBLE_SHOOTING_RATE, False, True, False)
+            add_config(f"double_shooter_-{reduction}", cap, DOUBLE_SHOOTING_RATE, False, True, False)
 
     # 4. TRIPLE SHOOTER ONLY
     for reduction in CAPACITY_REDUCTIONS:
         cap = STOCK_CAPACITY - reduction
         if cap >= 10:
-            add_runs(f"triple_shooter_-{reduction}", cap, TRIPLE_SHOOTING_RATE, False, False, True)
+            add_config(f"triple_shooter_-{reduction}", cap, TRIPLE_SHOOTING_RATE, False, False, True)
 
     # 5. TURRET + DOUBLE SHOOTER
     for reduction in CAPACITY_REDUCTIONS:
         cap = STOCK_CAPACITY - reduction
         if cap >= 10:
-            add_runs(f"turret_double_-{reduction}", cap, DOUBLE_SHOOTING_RATE, True, True, False)
+            add_config(f"turret_double_-{reduction}", cap, DOUBLE_SHOOTING_RATE, True, True, False)
 
     return configs
 

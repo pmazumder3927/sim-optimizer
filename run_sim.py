@@ -68,7 +68,7 @@ async def run_sweep(args):
         values.append(round(v, 3))
         v += step
     
-    results = await parameter_sweep(param, values, headless=not args.visible)
+    results = await parameter_sweep(param, values, headless=not args.visible, workers=args.workers)
     
     if args.output:
         with open(args.output, "w") as f:
