@@ -1,0 +1,47 @@
+{
+  "blue": [
+    {
+      "name": "Blue 1",
+      "role": "shooter",
+      "feedingStyle": "dump",
+      "stealingEnabled": false,
+      "stealingThreshold": 0.1,
+      "capacity": 50,
+      "intakeRate": 20,
+      "shootingRate": 25,
+      "accuracy": 0.5,
+      "maxSpeed": 20,
+      "acceleration": 30,
+      "lanePreference": "trench",
+      "alignTime": 0.2,
+      "dumpTime": 0.2,
+      "cycleVariance": 0.5,
+      "defensePenalty": 0.0,
+      "climbLevel": "L3",
+      "climbTime": 4
+    }
+  ],
+  "red": [
+    {
+      "name": "Red 1",
+      "role": "cycler",
+      "feedingStyle": "launch",
+      "stealingEnabled": false,
+      "stealingThreshold": 0.1,
+      "capacity": 14,
+      "intakeRate": 8,
+      "shootingRate": 10,
+      "accuracy": 0.92,
+      "maxSpeed": 15.5,
+      "acceleration": 22,
+      "lanePreference": "trench",
+      "alignTime": 0.5,
+      "dumpTime": 0.3,
+      "cycleVariance": 1,
+      "defensePenalty": 0.15,
+      "climbLevel": "L2",
+      "climbTime": 6
+    }
+  ]
+}
+
