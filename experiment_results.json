@@ -1,0 +1,850 @@
+[
+  {
+    "name": "baseline",
+    "capacity": 95,
+    "capacity_reduction": 0,
+    "shooting_rate": 10,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 102,
+    "fuel_range": [
+      92,
+      112
+    ],
+    "cycles": 0,
+    "points": 102
+  },
+  {
+    "name": "turret_only_-5",
+    "capacity": 90,
+    "capacity_reduction": 5,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 145,
+    "fuel_range": [
+      130,
+      159
+    ],
+    "cycles": 0,
+    "points": 145
+  },
+  {
+    "name": "turret_only_-10",
+    "capacity": 85,
+    "capacity_reduction": 10,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 137,
+    "fuel_range": [
+      123,
+      151
+    ],
+    "cycles": 0,
+    "points": 137
+  },
+  {
+    "name": "turret_only_-15",
+    "capacity": 80,
+    "capacity_reduction": 15,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 117,
+    "fuel_range": [
+      106,
+      129
+    ],
+    "cycles": 0,
+    "points": 117
+  },
+  {
+    "name": "turret_only_-20",
+    "capacity": 75,
+    "capacity_reduction": 20,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 126,
+    "fuel_range": [
+      114,
+      139
+    ],
+    "cycles": 0,
+    "points": 126
+  },
+  {
+    "name": "turret_only_-25",
+    "capacity": 70,
+    "capacity_reduction": 25,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 105,
+    "fuel_range": [
+      95,
+      116
+    ],
+    "cycles": 0,
+    "points": 105
+  },
+  {
+    "name": "turret_only_-30",
+    "capacity": 65,
+    "capacity_reduction": 30,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 129,
+    "fuel_range": [
+      116,
+      142
+    ],
+    "cycles": 0,
+    "points": 129
+  },
+  {
+    "name": "turret_only_-35",
+    "capacity": 60,
+    "capacity_reduction": 35,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 111,
+    "fuel_range": [
+      100,
+      122
+    ],
+    "cycles": 0,
+    "points": 111
+  },
+  {
+    "name": "turret_only_-40",
+    "capacity": 55,
+    "capacity_reduction": 40,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 129,
+    "fuel_range": [
+      116,
+      142
+    ],
+    "cycles": 0,
+    "points": 129
+  },
+  {
+    "name": "turret_only_-45",
+    "capacity": 50,
+    "capacity_reduction": 45,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 136,
+    "fuel_range": [
+      123,
+      150
+    ],
+    "cycles": 0,
+    "points": 136
+  },
+  {
+    "name": "turret_only_-50",
+    "capacity": 45,
+    "capacity_reduction": 50,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 157,
+    "fuel_range": [
+      141,
+      172
+    ],
+    "cycles": 0,
+    "points": 157
+  },
+  {
+    "name": "turret_only_-55",
+    "capacity": 40,
+    "capacity_reduction": 55,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 145,
+    "fuel_range": [
+      131,
+      160
+    ],
+    "cycles": 0,
+    "points": 145
+  },
+  {
+    "name": "turret_only_-60",
+    "capacity": 35,
+    "capacity_reduction": 60,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 124,
+    "fuel_range": [
+      111,
+      136
+    ],
+    "cycles": 0,
+    "points": 124
+  },
+  {
+    "name": "turret_only_free",
+    "capacity": 95,
+    "capacity_reduction": 0,
+    "shooting_rate": 10,
+    "turret": true,
+    "double_shooter": false,
+    "triple_shooter": false,
+    "fuel": 112,
+    "fuel_range": [
+      101,
+      123
+    ],
+    "cycles": 0,
+    "points": 112
+  },
+  {
+    "name": "double_shooter_only_-5",
+    "capacity": 90,
+    "capacity_reduction": 5,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 172,
+    "fuel_range": [
+      155,
+      189
+    ],
+    "cycles": 0,
+    "points": 172
+  },
+  {
+    "name": "double_shooter_only_-10",
+    "capacity": 85,
+    "capacity_reduction": 10,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 147,
+    "fuel_range": [
+      132,
+      161
+    ],
+    "cycles": 0,
+    "points": 147
+  },
+  {
+    "name": "double_shooter_only_-15",
+    "capacity": 80,
+    "capacity_reduction": 15,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 155,
+    "fuel_range": [
+      140,
+      171
+    ],
+    "cycles": 0,
+    "points": 155
+  },
+  {
+    "name": "double_shooter_only_-20",
+    "capacity": 75,
+    "capacity_reduction": 20,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 149,
+    "fuel_range": [
+      134,
+      163
+    ],
+    "cycles": 0,
+    "points": 149
+  },
+  {
+    "name": "double_shooter_only_-25",
+    "capacity": 70,
+    "capacity_reduction": 25,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 158,
+    "fuel_range": [
+      142,
+      174
+    ],
+    "cycles": 0,
+    "points": 158
+  },
+  {
+    "name": "double_shooter_only_-30",
+    "capacity": 65,
+    "capacity_reduction": 30,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 137,
+    "fuel_range": [
+      123,
+      151
+    ],
+    "cycles": 0,
+    "points": 137
+  },
+  {
+    "name": "double_shooter_only_-35",
+    "capacity": 60,
+    "capacity_reduction": 35,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 157,
+    "fuel_range": [
+      142,
+      173
+    ],
+    "cycles": 0,
+    "points": 157
+  },
+  {
+    "name": "double_shooter_only_-40",
+    "capacity": 55,
+    "capacity_reduction": 40,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 184,
+    "fuel_range": [
+      165,
+      202
+    ],
+    "cycles": 0,
+    "points": 184
+  },
+  {
+    "name": "double_shooter_only_-45",
+    "capacity": 50,
+    "capacity_reduction": 45,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 173,
+    "fuel_range": [
+      156,
+      191
+    ],
+    "cycles": 0,
+    "points": 173
+  },
+  {
+    "name": "double_shooter_only_-50",
+    "capacity": 45,
+    "capacity_reduction": 50,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 127,
+    "fuel_range": [
+      114,
+      140
+    ],
+    "cycles": 0,
+    "points": 127
+  },
+  {
+    "name": "double_shooter_only_-55",
+    "capacity": 40,
+    "capacity_reduction": 55,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 150,
+    "fuel_range": [
+      135,
+      165
+    ],
+    "cycles": 0,
+    "points": 150
+  },
+  {
+    "name": "double_shooter_only_-60",
+    "capacity": 35,
+    "capacity_reduction": 60,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 125,
+    "fuel_range": [
+      113,
+      138
+    ],
+    "cycles": 0,
+    "points": 125
+  },
+  {
+    "name": "double_shooter_free",
+    "capacity": 95,
+    "capacity_reduction": 0,
+    "shooting_rate": 20,
+    "turret": false,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 180,
+    "fuel_range": [
+      162,
+      198
+    ],
+    "cycles": 0,
+    "points": 180
+  },
+  {
+    "name": "triple_shooter_only_-5",
+    "capacity": 90,
+    "capacity_reduction": 5,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 174,
+    "fuel_range": [
+      157,
+      192
+    ],
+    "cycles": 0,
+    "points": 174
+  },
+  {
+    "name": "triple_shooter_only_-10",
+    "capacity": 85,
+    "capacity_reduction": 10,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 178,
+    "fuel_range": [
+      161,
+      196
+    ],
+    "cycles": 0,
+    "points": 178
+  },
+  {
+    "name": "triple_shooter_only_-15",
+    "capacity": 80,
+    "capacity_reduction": 15,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 157,
+    "fuel_range": [
+      141,
+      172
+    ],
+    "cycles": 0,
+    "points": 157
+  },
+  {
+    "name": "triple_shooter_only_-20",
+    "capacity": 75,
+    "capacity_reduction": 20,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 133,
+    "fuel_range": [
+      120,
+      146
+    ],
+    "cycles": 0,
+    "points": 133
+  },
+  {
+    "name": "triple_shooter_only_-25",
+    "capacity": 70,
+    "capacity_reduction": 25,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 150,
+    "fuel_range": [
+      135,
+      165
+    ],
+    "cycles": 0,
+    "points": 150
+  },
+  {
+    "name": "triple_shooter_only_-30",
+    "capacity": 65,
+    "capacity_reduction": 30,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 177,
+    "fuel_range": [
+      160,
+      195
+    ],
+    "cycles": 0,
+    "points": 177
+  },
+  {
+    "name": "triple_shooter_only_-35",
+    "capacity": 60,
+    "capacity_reduction": 35,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 144,
+    "fuel_range": [
+      130,
+      159
+    ],
+    "cycles": 0,
+    "points": 144
+  },
+  {
+    "name": "triple_shooter_only_-40",
+    "capacity": 55,
+    "capacity_reduction": 40,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 181,
+    "fuel_range": [
+      163,
+      199
+    ],
+    "cycles": 0,
+    "points": 181
+  },
+  {
+    "name": "triple_shooter_only_-45",
+    "capacity": 50,
+    "capacity_reduction": 45,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 160,
+    "fuel_range": [
+      144,
+      176
+    ],
+    "cycles": 0,
+    "points": 160
+  },
+  {
+    "name": "triple_shooter_only_-50",
+    "capacity": 45,
+    "capacity_reduction": 50,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 181,
+    "fuel_range": [
+      163,
+      199
+    ],
+    "cycles": 0,
+    "points": 181
+  },
+  {
+    "name": "triple_shooter_only_-55",
+    "capacity": 40,
+    "capacity_reduction": 55,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 172,
+    "fuel_range": [
+      155,
+      189
+    ],
+    "cycles": 0,
+    "points": 172
+  },
+  {
+    "name": "triple_shooter_only_-60",
+    "capacity": 35,
+    "capacity_reduction": 60,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 143,
+    "fuel_range": [
+      128,
+      157
+    ],
+    "cycles": 0,
+    "points": 143
+  },
+  {
+    "name": "triple_shooter_free",
+    "capacity": 95,
+    "capacity_reduction": 0,
+    "shooting_rate": 30,
+    "turret": false,
+    "double_shooter": false,
+    "triple_shooter": true,
+    "fuel": 173,
+    "fuel_range": [
+      156,
+      191
+    ],
+    "cycles": 0,
+    "points": 173
+  },
+  {
+    "name": "turret_double_-5",
+    "capacity": 90,
+    "capacity_reduction": 5,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 155,
+    "fuel_range": [
+      140,
+      171
+    ],
+    "cycles": 0,
+    "points": 155
+  },
+  {
+    "name": "turret_double_-10",
+    "capacity": 85,
+    "capacity_reduction": 10,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 152,
+    "fuel_range": [
+      137,
+      167
+    ],
+    "cycles": 0,
+    "points": 152
+  },
+  {
+    "name": "turret_double_-15",
+    "capacity": 80,
+    "capacity_reduction": 15,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 169,
+    "fuel_range": [
+      153,
+      186
+    ],
+    "cycles": 0,
+    "points": 169
+  },
+  {
+    "name": "turret_double_-20",
+    "capacity": 75,
+    "capacity_reduction": 20,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 183,
+    "fuel_range": [
+      165,
+      202
+    ],
+    "cycles": 0,
+    "points": 183
+  },
+  {
+    "name": "turret_double_-25",
+    "capacity": 70,
+    "capacity_reduction": 25,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 209,
+    "fuel_range": [
+      188,
+      230
+    ],
+    "cycles": 0,
+    "points": 209
+  },
+  {
+    "name": "turret_double_-30",
+    "capacity": 65,
+    "capacity_reduction": 30,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 161,
+    "fuel_range": [
+      145,
+      177
+    ],
+    "cycles": 0,
+    "points": 161
+  },
+  {
+    "name": "turret_double_-35",
+    "capacity": 60,
+    "capacity_reduction": 35,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 143,
+    "fuel_range": [
+      129,
+      157
+    ],
+    "cycles": 0,
+    "points": 143
+  },
+  {
+    "name": "turret_double_-40",
+    "capacity": 55,
+    "capacity_reduction": 40,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 178,
+    "fuel_range": [
+      160,
+      196
+    ],
+    "cycles": 0,
+    "points": 178
+  },
+  {
+    "name": "turret_double_-45",
+    "capacity": 50,
+    "capacity_reduction": 45,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 197,
+    "fuel_range": [
+      177,
+      217
+    ],
+    "cycles": 0,
+    "points": 197
+  },
+  {
+    "name": "turret_double_-50",
+    "capacity": 45,
+    "capacity_reduction": 50,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 158,
+    "fuel_range": [
+      143,
+      174
+    ],
+    "cycles": 0,
+    "points": 158
+  },
+  {
+    "name": "turret_double_-55",
+    "capacity": 40,
+    "capacity_reduction": 55,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 177,
+    "fuel_range": [
+      159,
+      195
+    ],
+    "cycles": 0,
+    "points": 177
+  },
+  {
+    "name": "turret_double_-60",
+    "capacity": 35,
+    "capacity_reduction": 60,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 159,
+    "fuel_range": [
+      143,
+      175
+    ],
+    "cycles": 0,
+    "points": 159
+  },
+  {
+    "name": "turret_double_free",
+    "capacity": 95,
+    "capacity_reduction": 0,
+    "shooting_rate": 20,
+    "turret": true,
+    "double_shooter": true,
+    "triple_shooter": false,
+    "fuel": 162,
+    "fuel_range": [
+      146,
+      178
+    ],
+    "cycles": 0,
+    "points": 162
+  }
+]

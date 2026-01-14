@@ -3,9 +3,10 @@
 FRC 2026 Simulator - Fast batch runner.
 
 Usage:
-    python run_sim.py -c config.json           # Single config
-    python run_sim.py -c configs.json --batch  # Multiple configs (JSON array)
-    python run_sim.py --sweep accuracy 0.5 1.0 0.1  # Parameter sweep
+    python run_sim.py -c config.json              # Single config
+    python run_sim.py -c configs.json -b          # Batch (JSON array)
+    python run_sim.py -c configs.json -b -w 8     # Batch with 8 workers
+    python run_sim.py -s accuracy 0.5 1.0 0.1     # Parameter sweep
 """
 
 import argparse
@@ -34,8 +35,8 @@ async def run_batch_file(args):
     if not isinstance(configs, list):
         configs = [configs]
     
-    print(f"Running {len(configs)} configs...")
-    results = await run_batch(configs, headless=not args.visible)
+    print(f"Running {len(configs)} configs with {args.workers} workers...")
+    results = await run_batch(configs, headless=not args.visible, workers=args.workers)
     
     print("\nResults:")
     for i, r in enumerate(results):
@@ -106,6 +107,7 @@ def main():
     parser.add_argument("-s", "--sweep", nargs="+", metavar="X", help="Sweep: PARAM START END [STEP]")
     parser.add_argument("-o", "--output", help="Output JSON file")
     parser.add_argument("-v", "--visible", action="store_true", help="Show browser")
+    parser.add_argument("-w", "--workers", type=int, default=4, help="Parallel workers (default 4)")
     
     args = parser.parse_args()
     

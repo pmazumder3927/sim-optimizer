@@ -2,7 +2,7 @@
 
 Fast batch automation for [frc2026sim.com](https://www.frc2026sim.com) - run hundreds of robot configurations and collect optimization data.
 
-**Speed:** ~2.1 seconds per config (100 configs in ~3.5 min)
+**Speed:** ~0.28s per config with 8 parallel workers (100 configs in ~28s)
 
 ## Quick Start
 

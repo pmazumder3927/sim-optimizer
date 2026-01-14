@@ -78,8 +78,9 @@ class FRCSimulator:
     
     URL = "https://www.frc2026sim.com"
     
-    def __init__(self, headless: bool = True):
+    def __init__(self, headless: bool = True, quiet: bool = False):
         self.headless = headless
+        self.quiet = quiet
         self._playwright: Optional[Playwright] = None
         self._browser: Optional[Browser] = None
         self._context = None
@@ -110,7 +111,8 @@ class FRCSimulator:
         await self._page.goto(self.URL, wait_until="domcontentloaded")
         await asyncio.sleep(1.5)  # Initial load
         self._initialized = True
-        print("✓ Simulator ready")
+        if not self.quiet:
+            print("✓ Simulator ready")
     
     async def close(self):
         """Close browser."""
@@ -340,29 +342,76 @@ def make_robot(**kwargs) -> Dict:
 async def run_batch(
     configs: List[Dict],
     headless: bool = True,
-    progress: bool = True
+    progress: bool = True,
+    workers: int = 4
 ) -> List[SimResult]:
     """
-    Run multiple configs efficiently (single browser session).
+    Run multiple configs in parallel (multiple browser sessions).
     
     Args:
         configs: List of config dicts with "blue" and/or "red" arrays
         headless: Run headless (faster)
         progress: Print progress
+        workers: Number of parallel browser instances (default 4)
     
     Returns:
-        List of SimResult for each config
+        List of SimResult for each config (in original order)
     """
-    results = []
     total = len(configs)
+    workers = min(workers, total)  # Don't use more workers than configs
     
-    async with FRCSimulator(headless=headless) as sim:
-        for i, config in enumerate(configs):
-            result = await sim.run(config)
-            results.append(result)
-            
-            if progress and (i + 1) % 10 == 0:
-                print(f"  [{i+1}/{total}] ...")
+    if workers <= 1:
+        # Sequential fallback
+        results = []
+        async with FRCSimulator(headless=headless) as sim:
+            for i, config in enumerate(configs):
+                result = await sim.run(config)
+                results.append(result)
+                if progress and (i + 1) % 10 == 0:
+                    print(f"  [{i+1}/{total}] ...")
+        return results
+    
+    # Split configs into chunks for each worker
+    chunks = [[] for _ in range(workers)]
+    config_indices = {}  # Map (worker_id, config_idx_in_chunk) -> original_idx
+    
+    for i, config in enumerate(configs):
+        worker_id = i % workers
+        config_indices[(worker_id, len(chunks[worker_id]))] = i
+        chunks[worker_id].append(config)
+    
+    # Shared progress tracking
+    progress_counter = {"done": 0}
+    results_by_worker = []
+    
+    if progress:
+        print(f"⚡ Running {total} configs with {workers} parallel workers...")
+    
+    # Create worker tasks
+    async def worker_task(wid, chunk):
+        worker_results = []
+        async with FRCSimulator(headless=headless, quiet=True) as sim:
+            for idx, config in enumerate(chunk):
+                result = await sim.run(config)
+                original_idx = config_indices[(wid, idx)]
+                worker_results.append((original_idx, result))
+                progress_counter["done"] += 1
+                if progress and progress_counter["done"] % 20 == 0:
+                    print(f"  [{progress_counter['done']}/{total}] ...")
+        return worker_results
+    
+    # Run all workers in parallel
+    all_results = await asyncio.gather(*[
+        worker_task(i, chunks[i]) for i in range(workers)
+    ])
+    
+    # Flatten and sort by original index
+    flat_results = []
+    for worker_results in all_results:
+        flat_results.extend(worker_results)
+    flat_results.sort(key=lambda x: x[0])
+    
+    results = [r for _, r in flat_results]
     
     if progress:
         print(f"✓ Completed {total} simulations")
